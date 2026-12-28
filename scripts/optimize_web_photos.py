@@ -1,4 +1,4 @@
-"""Run the responsive asset build on the image preparation branch."""
+"""Run the format-aware responsive asset build on the image preparation branch."""
 from pathlib import Path
 import os, subprocess, tempfile
 os.chdir(Path(__file__).resolve().parents[1])

@@ -22,7 +22,7 @@ const result = {};
 async function encode(src) {
  const input = sourceFor(src);
  const originalBytes = fs.statSync(src).size;
- const heic = input.endsWith('.heic');
+ const heic = fs.readFileSync(input).subarray(4,12).toString('ascii').match(/^ftyp(heic|heix|hevc|hevx|mif1|msf1)/);
  let data = input;
  if (heic) {
   const decoded = await require('heic-decode')({buffer:fs.readFileSync(input)});
@@ -32,7 +32,7 @@ async function encode(src) {
  const rotated = [5,6,7,8].includes(meta.orientation);
  const w = rotated ? meta.height : meta.width, h = rotated ? meta.width : meta.height;
  let id = path.parse(src).name;
- if (heic) id = 'brand-sketch';
+ if (src==='sketch.heic') id = 'brand-sketch';
  if (/[^a-zA-Z0-9-]/.test(id)) id = ({'拼貼':'collage','如果我可以在任何地方休息':'rest','茶壺':'teapot'})[id];
  if (!id) throw Error(src);
  const gallery = src.startsWith('web-images/gallery/');
@@ -61,6 +61,6 @@ async function encode(src) {
  console.log(src, originalBytes, variants.map(v=>v.bytes));
 }
 (async()=>{
- for (const src of files) await encode(src);
+ for (const src of files) {try{await encode(src)}catch(e){console.error('Error for '+src, e.message);process.exitCode=1}}
  fs.writeFileSync(root+'/sizes.json',JSON.stringify(result,null,2)+'\n');
 })().catch(e=>{console.error(e);process.exitCode=1});
