@@ -574,9 +574,9 @@
     color: var(--muted);
 }
 
-/* Open House: previous project left, next project right */
+/* Open House is first: keep the next link on the right. */
 .page-figma .fnav {
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 /* Clear, responsive instruction for the interactive Instagram mockup. */
